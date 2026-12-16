@@ -1023,13 +1023,13 @@ git push origin add-my-game</code></pre>
     /* ============================================================
      * 站点配置 —— 维护者改这里就够了
      * ------------------------------------------------------------
-     * repo 填成 "GitHub 用户名/仓库名"（例如 "yourname/zhehaya-game"）后：
+     * repo 填成 "GitHub 用户名/仓库名" 后：
      *   首页会通过 GitHub API 自动发现根目录下的 <目录>/index.html，
      *   投稿者只需 PR 自己的游戏目录，不用改这个文件。
      * repo 留空时：首页使用下面的 GAMES 数组（手动登记）。
      * ============================================================ */
     const CONFIG = {
-      repo: '',          // 例如：'yourname/zhehaya-game'
+      repo: 'zhehaya/zhehaya-game',
       branch: 'main',
       gamesDir: '',      // 游戏目录所在的相对路径；留空 = 仓库根目录
       siteName: 'Zhehaya Games',
