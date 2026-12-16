@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#090d1a" />
   <meta name="description" content="Zhehaya Games —— 一个由大家用 PR 一起搭建的网页小游戏合集。写一个 HTML 小游戏，提个 PR，合并后就能直接上线开玩。" />
+  <link rel="canonical" href="https://game.zhehaya.cloud/" />
   <title>Zhehaya Games · 一起玩的小游戏合集</title>
   <style>
     :root {
@@ -898,7 +899,7 @@ git push origin add-my-game</code></pre>
               <p>维护者审核合并后，GitHub Pages 通常会在 1 分钟内自动部署。你的游戏地址就是：</p>
               <div class="code-wrap">
                 <button class="copy-btn" type="button">复制</button>
-                <pre><code>https://&lt;你的域名&gt;/my-game/</code></pre>
+                <pre><code>https://game.zhehaya.cloud/my-game/</code></pre>
               </div>
             </div>
           </li>
@@ -1003,6 +1004,7 @@ git push origin add-my-game</code></pre>
               <li><code>repo</code> 留空，或 GitHub API 不可用（限流 / 离线）时，首页会使用脚本里的 <code>GAMES</code> 数组，可手动登记游戏。</li>
               <li>游戏元信息优先读取各游戏目录下可选的 <code>game.json</code>（走 <code>raw.githubusercontent.com</code>，不占用 GitHub API 额度）；没有 <code>game.json</code> 时使用脚本里的 <code>GAME_META</code>（按目录名填写标题、作者等）。目录列表结果会在浏览器本地缓存 5 分钟，点「刷新」可强制更新；GitHub API 限流或不可用时自动改用 jsDelivr 备用目录源，再不行回退到缓存或 <code>GAMES</code> 列表。</li>
               <li>推荐使用 GitHub Pages 或任意静态托管，把仓库根目录作为站点根目录，<code>index.html</code> 就是合集首页，游戏地址为 <code>/&lt;目录名&gt;/</code>。</li>
+              <li>自定义域名：<code>game.zhehaya.cloud</code>。仓库根目录的 <code>CNAME</code> 文件已写入该域名；在 GitHub 仓库 Settings → Pages → Custom domain 填入该域名，并把 DNS 的 CNAME 记录指向 GitHub Pages 即可。上线后游戏地址为 <code>https://game.zhehaya.cloud/&lt;目录名&gt;/</code>。</li>
               <li>本地预览：在仓库根目录运行 <code>python -m http.server 8000</code>，然后访问 <code>http://localhost:8000/</code>。</li>
             </ul>
           </div>
