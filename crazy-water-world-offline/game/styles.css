@@ -1,0 +1,109 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #073c5c;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas#game {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  touch-action: none;
+  outline: none;
+  background: #12a7cf;
+}
+
+/* 启动加载 */
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(154, 244, 242, 0.55), transparent 55%),
+    linear-gradient(180deg, #36d8ec 0%, #12a7cf 55%, #0a6e9c 100%);
+  transition: opacity 0.55s ease, visibility 0.55s;
+}
+#boot.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.boot-inner { text-align: center; transform: translateY(-10px); }
+.boot-title {
+  font-family: "ZCOOL QingKe HuangYou", "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif;
+  font-size: clamp(54px, 9vw, 112px);
+  letter-spacing: 4px;
+  color: #ffe14d;
+  -webkit-text-stroke: 10px #0b3355;
+  paint-order: stroke fill;
+  text-shadow: 0 10px 0 rgba(4, 30, 52, 0.35);
+  animation: boot-bob 1.8s ease-in-out infinite;
+}
+.boot-sub {
+  margin-top: 14px;
+  font-family: "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif;
+  font-size: clamp(16px, 2vw, 24px);
+  color: #fff7e6;
+  text-shadow: 0 3px 0 #0b3355;
+}
+.boot-wave {
+  margin: 26px auto 0;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.boot-wave i {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #fff7e6;
+  border: 3px solid #0b3355;
+  animation: boot-hop 0.9s ease-in-out infinite;
+}
+.boot-wave i:nth-child(2) { animation-delay: 0.15s; background: #ffe14d; }
+.boot-wave i:nth-child(3) { animation-delay: 0.3s; background: #ff7a45; }
+@keyframes boot-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+@keyframes boot-hop { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-14px) scale(1.12); } }
+
+/* 竖屏提示 */
+#rotate {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(154, 244, 242, 0.5), transparent 60%),
+    linear-gradient(180deg, #36d8ec 0%, #12a7cf 55%, #0a6e9c 100%);
+  text-align: center;
+  color: #fff7e6;
+  font-family: "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif;
+}
+body.portrait #rotate { display: flex; }
+.rotate-icon {
+  font-size: 74px;
+  color: #ffe14d;
+  -webkit-text-stroke: 6px #0b3355;
+  paint-order: stroke fill;
+  animation: rotate-hint 2.2s ease-in-out infinite;
+}
+.rotate-title {
+  font-size: 40px;
+  margin-top: 10px;
+  color: #ffe14d;
+  -webkit-text-stroke: 7px #0b3355;
+  paint-order: stroke fill;
+}
+.rotate-sub {
+  margin-top: 12px;
+  font-size: 20px;
+  text-shadow: 0 3px 0 #0b3355;
+}
+@keyframes rotate-hint { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(90deg); } }
