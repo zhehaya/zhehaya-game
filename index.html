@@ -1001,7 +1001,7 @@ git push origin add-my-game</code></pre>
               <li><code>gamesDir</code>：游戏目录所在的相对路径，默认留空表示仓库根目录；如果想把游戏集中放进某个子目录（例如 <code>games</code>），填上该目录名即可。</li>
               <li><code>siteName</code>：站点名称，会同步到标题、导航栏和首屏文案。</li>
               <li><code>repo</code> 留空，或 GitHub API 不可用（限流 / 离线）时，首页会使用脚本里的 <code>GAMES</code> 数组，可手动登记游戏。</li>
-              <li>游戏元信息优先读取各游戏目录下可选的 <code>game.json</code>（走 <code>raw.githubusercontent.com</code>，不占用 GitHub API 额度）；没有 <code>game.json</code> 时使用脚本里的 <code>GAME_META</code>（按目录名填写标题、作者等）。目录列表结果会在浏览器本地缓存 5 分钟，点「刷新」可强制更新，API 不可用时自动回退到缓存或 <code>GAMES</code> 列表。</li>
+              <li>游戏元信息优先读取各游戏目录下可选的 <code>game.json</code>（走 <code>raw.githubusercontent.com</code>，不占用 GitHub API 额度）；没有 <code>game.json</code> 时使用脚本里的 <code>GAME_META</code>（按目录名填写标题、作者等）。目录列表结果会在浏览器本地缓存 5 分钟，点「刷新」可强制更新；GitHub API 限流或不可用时自动改用 jsDelivr 备用目录源，再不行回退到缓存或 <code>GAMES</code> 列表。</li>
               <li>推荐使用 GitHub Pages 或任意静态托管，把仓库根目录作为站点根目录，<code>index.html</code> 就是合集首页，游戏地址为 <code>/&lt;目录名&gt;/</code>。</li>
               <li>本地预览：在仓库根目录运行 <code>python -m http.server 8000</code>，然后访问 <code>http://localhost:8000/</code>。</li>
             </ul>
@@ -1064,7 +1064,7 @@ git push origin add-my-game</code></pre>
       ['#6366f1', '#a855f7'],
       ['#06b6d4', '#3b82f6'],
     ];
-    const CACHE_KEY = 'zhehaya-games-cache-v5';
+    const CACHE_KEY = 'zhehaya-games-cache-v6';
     const CACHE_TTL = 5 * 60 * 1000;
 
     const grid = document.getElementById('games-grid');
@@ -1226,6 +1226,62 @@ git push origin add-my-game</code></pre>
       }
     }
 
+    const API_BACKOFF_KEY = 'zhehaya-github-api-backoff';
+
+    function isApiCoolingDown() {
+      try {
+        return Date.now() < Number(localStorage.getItem(API_BACKOFF_KEY) || 0);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function setApiCooldown() {
+      try {
+        localStorage.setItem(API_BACKOFF_KEY, String(Date.now() + 10 * 60 * 1000));
+      } catch (err) {
+        /* ignore */
+      }
+    }
+
+    function clearApiCooldown() {
+      try {
+        localStorage.removeItem(API_BACKOFF_KEY);
+      } catch (err) {
+        /* ignore */
+      }
+    }
+
+    async function fetchPathsFromGitHub() {
+      const apiUrl =
+        `https://api.github.com/repos/${REPO}/git/trees/` +
+        `${encodeURIComponent(CONFIG.branch)}?recursive=1`;
+      const res = await fetchWithTimeout(apiUrl, { headers: { Accept: 'application/vnd.github+json' } }, 10000);
+      if (!res.ok) {
+        if (res.status === 403 || res.status === 429) setApiCooldown();
+        throw new Error(`GitHub API 返回 ${res.status}`);
+      }
+      const data = await res.json();
+      if (!data || !Array.isArray(data.tree)) throw new Error('GitHub API 返回格式异常');
+      clearApiCooldown();
+      return data.tree
+        .map((item) => (item && typeof item.path === 'string' ? item.path : ''))
+        .filter(Boolean);
+    }
+
+    async function fetchPathsFromJsDelivr() {
+      const url =
+        `https://data.jsdelivr.com/v1/packages/gh/${REPO}@` +
+        `${encodeURIComponent(CONFIG.branch)}?structure=flat`;
+      const res = await fetchWithTimeout(url, {}, 15000);
+      if (!res.ok) throw new Error(`jsDelivr 返回 ${res.status}`);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.files)) throw new Error('jsDelivr 返回格式异常');
+      return data.files
+        .map((item) => (item && typeof item.name === 'string' ? item.name.replace(/^\/+/, '') : ''))
+        .filter(Boolean);
+    }
+
     async function discoverGames(options) {
       const skipCache = Boolean(options && options.skipCache);
       if (!skipCache) {
@@ -1235,19 +1291,30 @@ git push origin add-my-game</code></pre>
         }
       }
 
-      const apiUrl =
-        `https://api.github.com/repos/${REPO}/git/trees/` +
-        `${encodeURIComponent(CONFIG.branch)}?recursive=1`;
-      const res = await fetchWithTimeout(apiUrl, { headers: { Accept: 'application/vnd.github+json' } }, 10000);
-      if (!res.ok) throw new Error(`GitHub API 返回 ${res.status}`);
-      const data = await res.json();
-      if (!data || !Array.isArray(data.tree)) throw new Error('GitHub API 返回格式异常');
+      let paths;
+      let apiErr = null;
+      if (!isApiCoolingDown()) {
+        try {
+          paths = await fetchPathsFromGitHub();
+        } catch (err) {
+          apiErr = err;
+          console.warn('GitHub API 拉取失败，尝试备用源：', err);
+        }
+      }
+      if (!paths) {
+        try {
+          paths = await fetchPathsFromJsDelivr();
+        } catch (cdnErr) {
+          const first = apiErr && apiErr.message ? apiErr.message : 'GitHub API 暂不可用';
+          const second = cdnErr && cdnErr.message ? cdnErr.message : '网络错误';
+          throw new Error(`${first}；备用源也不可用（${second}）`);
+        }
+      }
 
       const dirPrefix = GAMES_DIR ? escapeRegExp(GAMES_DIR) + '/' : '';
       const entryRe = new RegExp(`^${dirPrefix}([^/]+)/index\\.html$`);
       const slugSet = new Set();
-      for (const item of data.tree) {
-        const path = item && typeof item.path === 'string' ? item.path : '';
+      for (const path of paths) {
         const match = entryRe.exec(path);
         if (!match) continue;
         const slug = match[1];
