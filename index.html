@@ -1001,7 +1001,7 @@ git push origin add-my-game</code></pre>
               <li><code>gamesDir</code>：游戏目录所在的相对路径，默认留空表示仓库根目录；如果想把游戏集中放进某个子目录（例如 <code>games</code>），填上该目录名即可。</li>
               <li><code>siteName</code>：站点名称，会同步到标题、导航栏和首屏文案。</li>
               <li><code>repo</code> 留空，或 GitHub API 不可用（限流 / 离线）时，首页会使用脚本里的 <code>GAMES</code> 数组，可手动登记游戏。</li>
-              <li>游戏元信息读取自各游戏目录下可选的 <code>game.json</code>（走 <code>raw.githubusercontent.com</code>，不占用 GitHub API 额度）；目录列表结果会在当前标签页缓存 5 分钟，点「刷新」可强制更新。</li>
+              <li>游戏元信息优先读取各游戏目录下可选的 <code>game.json</code>（走 <code>raw.githubusercontent.com</code>，不占用 GitHub API 额度）；没有 <code>game.json</code> 时使用脚本里的 <code>GAME_META</code>（按目录名填写标题、作者等）。目录列表结果会在浏览器本地缓存 5 分钟，点「刷新」可强制更新，API 不可用时自动回退到缓存或 <code>GAMES</code> 列表。</li>
               <li>推荐使用 GitHub Pages 或任意静态托管，把仓库根目录作为站点根目录，<code>index.html</code> 就是合集首页，游戏地址为 <code>/&lt;目录名&gt;/</code>。</li>
               <li>本地预览：在仓库根目录运行 <code>python -m http.server 8000</code>，然后访问 <code>http://localhost:8000/</code>。</li>
             </ul>
@@ -1035,6 +1035,20 @@ git push origin add-my-game</code></pre>
       siteName: 'Zhehaya Games',
     };
 
+    // 游戏目录的内置元信息（目录没有 game.json 时生效；game.json 字段优先）
+    const GAME_META = {
+      'crazy-water-world-offline': {
+        title: 'Crazy Water World Offline',
+        author: 'Random',
+        description: '三分钟一局，拿起高压水枪，把旱魃军团统统洗白白，巨爽巨解压！',
+      },
+      'tide': {
+        title: 'Tide',
+        author: 'Maple',
+        description: '《潮汐之下》深海交互乐章：跟随潮汐与光影，在深海中演奏属于你的乐章。',
+      },
+    };
+
     // 手动登记的游戏（仅当 repo 留空，或 GitHub API 拉取失败时生效）
     // 每个游戏对应根目录下的一个文件夹：<slug>/index.html
     const GAMES = [
@@ -1050,7 +1064,7 @@ git push origin add-my-game</code></pre>
       ['#6366f1', '#a855f7'],
       ['#06b6d4', '#3b82f6'],
     ];
-    const CACHE_KEY = 'zhehaya-games-cache-v2';
+    const CACHE_KEY = 'zhehaya-games-cache-v5';
     const CACHE_TTL = 5 * 60 * 1000;
 
     const grid = document.getElementById('games-grid');
@@ -1160,7 +1174,10 @@ git push origin add-my-game</code></pre>
     function loadManualGames() {
       return GAMES
         .filter((g) => g && typeof g.slug === 'string' && g.slug.trim())
-        .map((g) => normalizeGame(g.slug.trim(), g));
+        .map((g) => {
+          const slug = g.slug.trim();
+          return normalizeGame(slug, Object.assign({}, GAME_META[slug], g));
+        });
     }
 
     async function fetchWithTimeout(url, options, ms) {
@@ -1173,14 +1190,14 @@ git push origin add-my-game</code></pre>
       }
     }
 
-    function readCache() {
+    function readCache(allowStale) {
       try {
-        const raw = sessionStorage.getItem(CACHE_KEY);
+        const raw = localStorage.getItem(CACHE_KEY);
         if (!raw) return null;
         const data = JSON.parse(raw);
         if (!data || data.repo !== REPO || data.branch !== CONFIG.branch) return null;
         if (!Array.isArray(data.games)) return null;
-        if (Date.now() - data.at > CACHE_TTL) return null;
+        if (!allowStale && Date.now() - data.at > CACHE_TTL) return null;
         return data.games;
       } catch (err) {
         return null;
@@ -1189,7 +1206,7 @@ git push origin add-my-game</code></pre>
 
     function writeCache(games) {
       try {
-        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), repo: REPO, branch: CONFIG.branch, games }));
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), repo: REPO, branch: CONFIG.branch, games }));
       } catch (err) {
         /* 隐私模式等场景下忽略缓存失败 */
       }
@@ -1209,10 +1226,13 @@ git push origin add-my-game</code></pre>
       }
     }
 
-    async function discoverGames() {
-      const cached = readCache();
-      if (cached) {
-        return { games: cached.map((g) => normalizeGame(g.slug, g)), fromCache: true };
+    async function discoverGames(options) {
+      const skipCache = Boolean(options && options.skipCache);
+      if (!skipCache) {
+        const cached = readCache(false);
+        if (cached) {
+          return { games: cached.map((g) => normalizeGame(g.slug, g)), fromCache: true };
+        }
       }
 
       const apiUrl =
@@ -1237,7 +1257,9 @@ git push origin add-my-game</code></pre>
 
       const slugs = Array.from(slugSet);
       const games = await Promise.all(
-        slugs.map(async (slug) => normalizeGame(slug, await fetchMeta(slug)))
+        slugs.map(async (slug) =>
+          normalizeGame(slug, Object.assign({}, GAME_META[slug], await fetchMeta(slug)))
+        )
       );
       games.sort((a, b) => a.title.localeCompare(b.title, 'zh-Hans-CN'));
       writeCache(games);
@@ -1410,9 +1432,6 @@ git push origin add-my-game</code></pre>
     async function loadGames(options) {
       const skipCache = Boolean(options && options.skipCache);
       notice.hidden = true;
-      if (skipCache) {
-        try { sessionStorage.removeItem(CACHE_KEY); } catch (err) { /* ignore */ }
-      }
 
       statCount.textContent = '…';
       toolbar.hidden = true;
@@ -1421,12 +1440,18 @@ git push origin add-my-game</code></pre>
       let games = [];
       if (AUTO_MODE) {
         try {
-          const result = await discoverGames();
+          const result = await discoverGames({ skipCache });
           games = result.games;
         } catch (err) {
           console.warn('自动发现游戏失败：', err);
-          games = loadManualGames();
-          showNotice(`自动拉取游戏列表失败（${err && err.message ? err.message : '网络错误'}），已回退到本地手动列表。`);
+          const stale = readCache(true);
+          if (stale && stale.length) {
+            games = stale.map((g) => normalizeGame(g.slug, g));
+            showNotice(`自动拉取游戏列表失败（${err && err.message ? err.message : '网络错误'}），已显示上次缓存的列表。`);
+          } else {
+            games = loadManualGames();
+            showNotice(`自动拉取游戏列表失败（${err && err.message ? err.message : '网络错误'}），已回退到本地手动列表。`);
+          }
         }
       } else {
         games = loadManualGames();
