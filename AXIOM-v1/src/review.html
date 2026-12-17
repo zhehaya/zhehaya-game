@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>域心 AXIOM · 空间研究</title>
+<style>/*css*/</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" fill="#205dff"><path d="M19 1 36 11 29 15 12 5zM9 7l17 10-6 4L3 11zM2 14l16 10v15L2 29zM22 24l16-10v8l-16 9zM22 34l16-9v4L22 39z"/></svg>域心 <b>AXIOM</b></div>
+<nav>
+<button data-tab="map" class="on"><i data-i="Orbit"></i>空间推演</button>
+<button data-tab="models"><i data-i="Boxes"></i>模型图鉴</button>
+<button data-tab="audio"><i data-i="AudioLines"></i>音效库</button>
+</nav>
+<small>DESIGN STUDY &nbsp; / &nbsp; 01</small>
+</header>
+<main>
+<div id="world"></div>
+<section id="map">
+<aside>
+<small>01 &nbsp; / &nbsp; SKEW LINES</small>
+<h1>异面双轨</h1>
+<div id="readings"><span>航线</span><span>覆盖时长</span>
+<strong class="a">A <em>高轨</em></strong><output></output>
+<strong class="b">B <em>低轨</em></strong><output></output>
+</div>
+</aside>
+<div id="labels"><span>A</span><span>B</span><span>域心</span></div>
+<div id="views">
+<button id="iso" class="on" title="轴测视角"><i data-i="Box"></i>轴测</button>
+<button id="top" title="沿 Y 轴俯视"><i data-i="SquareDashed"></i>俯视</button>
+<button id="front" title="沿 Z 轴正视"><i data-i="PanelBottom"></i>正视</button>
+</div>
+<div id="tools">
+<button id="more" title="放大"><i data-i="Plus"></i></button>
+<button id="less" title="缩小"><i data-i="Minus"></i></button>
+<button id="reset" title="恢复默认视角"><i data-i="Scan"></i></button>
+<button id="range" class="on" title="显示或隐藏射程"><i data-i="Radar"></i></button>
+</div>
+<div id="note" role="status"></div>
+<footer>
+<div class="tower"><span id="pulse"></span><div>弦波塔<small>R = 2.4</small></div></div>
+<div id="position"></div>
+<button id="home" title="重置坐标"><i data-i="RotateCcw"></i></button>
+<div class="playback"><button id="play" title="暂停"></button><button id="speed" title="切换播放速度">1×</button></div>
+</footer>
+</section>
+<section id="models" hidden>
+<aside><small id="num"></small><h1 id="name"></h1><p id="caption"></p></aside>
+<div id="modelsList"></div>
+</section>
+<section id="audio" hidden><small>SOUND BANK &nbsp; / &nbsp; 07</small><h1>音效库</h1><div id="tracks"></div></section>
+</main>
+<script>/*js*/</script>
+</body>
+</html>

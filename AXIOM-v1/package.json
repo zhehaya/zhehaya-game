@@ -1,0 +1,21 @@
+{
+  "name": "axiom-spatial-study",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/geometry.test.mjs tests/battle.test.mjs",
+    "playtest": "node tests/play.mjs",
+    "review": "node tests/review.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "lucide": "0.468.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "playwright": "1.56.1",
+    "pngjs": "7.0.0",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

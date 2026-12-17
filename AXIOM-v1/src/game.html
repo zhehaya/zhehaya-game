@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>域心 AXIOM · 三维塔防</title>
+<style>/*css*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" fill="#205dff"><path d="M19 1 36 11 29 15 12 5zM9 7l17 10-6 4L3 11zM2 14l16 10v15L2 29zM22 24l16-10v8l-16 9zM22 34l16-10v4L22 39z"/></svg>域心 <b>AXIOM</b></div>
+  <button id="levels" title="选择关卡"><i data-i="LayoutGrid"></i><span>关卡</span></button>
+  <button class="wave" id="waveMenu" title="波次情报与重玩"><span id="wave"></span><span id="segments"></span><b id="state"></b></button>
+  <div id="life" title="域心耐久"></div>
+  <button id="mute" title="音效"></button>
+  <button id="book" title="作战手册"><i data-i="BookOpen"></i></button>
+</header>
+<main>
+  <div id="field"></div>
+  <aside>
+    <small id="chapter"></small><h1></h1>
+    <div id="forecast"></div>
+    <div class="actions">
+      <button id="intel" title="波次情报与重玩"><i data-i="ListOrdered"></i>波次</button>
+      <button id="hint" title="几何提示"><i data-i="Lightbulb"></i>提示</button>
+    </div>
+  </aside>
+  <div id="views">
+    <button id="iso" title="轴测视角"><i data-i="Box"></i>轴测</button>
+    <button id="top" title="沿 Y 轴俯视"><i data-i="SquareDashed"></i>俯视</button>
+    <button id="front" title="沿 Z 轴正视"><i data-i="PanelBottom"></i>正视</button>
+  </div>
+  <div id="tools">
+    <button id="more" title="放大"><i data-i="Plus"></i></button>
+    <button id="less" title="缩小"><i data-i="Minus"></i></button>
+    <button id="reset" title="恢复视角"><i data-i="Scan"></i></button>
+    <button id="range" class="on" title="射程"><i data-i="Radar"></i></button>
+    <button id="grid" class="on" title="网格与辅助线"><i data-i="Grid3x3"></i></button>
+  </div>
+  <div id="notice" role="status"></div>
+</main>
+<footer>
+  <div id="loadout">
+    <div class="energy" title="剩余能量"><i data-i="Zap"></i><b id="energy"></b></div>
+    <div id="slots"></div>
+    <button id="buy" title="建造防御塔"><i data-i="Plus"></i>建造</button>
+    <div class="flex"></div>
+    <button id="priority" title="弦波塔目标优先级"></button>
+    <button id="sell" title="拆除并全额返还"><i data-i="Trash2"></i></button>
+    <button id="undo" title="撤销"><i data-i="Undo2"></i></button>
+  </div>
+  <div id="live" hidden>
+    <div><i data-i="Target"></i>场上 <strong id="active"></strong></div>
+    <div>剩余生命 <strong id="health"></strong></div>
+    <div><i data-i="Timer"></i>下次入场 <strong id="incoming"></strong></div>
+  </div>
+  <div id="commands">
+    <div id="edit">
+      <div id="mode"><button id="at" title="塔心坐标"><i data-i="MapPin"></i>塔位</button><button id="aim" title="方向坐标"></button></div>
+      <div id="coords"></div>
+    </div>
+    <div id="fight" hidden>
+      <button id="retry" title="返回部署"><i data-i="RotateCcw"></i>重布</button>
+      <div id="kills"></div>
+      <input type="range" min="0" step="0.01" id="time" aria-label="回看时间">
+      <output id="clock"></output>
+    </div>
+    <div class="flex"></div>
+    <button id="speed" title="播放速度">1×</button>
+    <button id="start" class="primary"></button>
+  </div>
+</footer>
+<dialog><button id="close" title="关闭"><i data-i="X"></i></button><div id="content"></div></dialog>
+<script>/*js*/</script>
+</body>
+</html>
