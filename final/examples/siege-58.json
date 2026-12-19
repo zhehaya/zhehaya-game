@@ -1,0 +1,3780 @@
+{
+  "rulesVersion": "0.5",
+  "mode": "hotseat",
+  "seed": 88838,
+  "goals": [
+    "wings",
+    "pressure"
+  ],
+  "rounds": [
+    {
+      "plans": [
+        [
+          {
+            "unitId": "u00",
+            "type": "march",
+            "path": [
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                2
+              ]
+            ]
+          },
+          {
+            "unitId": "u01",
+            "type": "march",
+            "path": [
+              [
+                3,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "u04",
+            "type": "march",
+            "path": [
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          {
+            "unitId": "u02",
+            "type": "march",
+            "path": [
+              [
+                4,
+                3
+              ]
+            ]
+          },
+          {
+            "unitId": "u05",
+            "type": "march",
+            "path": [
+              [
+                2,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "u03",
+            "type": "march",
+            "path": [
+              [
+                4,
+                7
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u10",
+            "type": "march",
+            "path": [
+              [
+                6,
+                8
+              ],
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "unitId": "u11",
+            "type": "march",
+            "path": [
+              [
+                7,
+                4
+              ]
+            ]
+          },
+          {
+            "unitId": "u14",
+            "type": "march",
+            "path": [
+              [
+                7,
+                5
+              ],
+              [
+                6,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "u13",
+            "type": "march",
+            "path": [
+              [
+                6,
+                3
+              ]
+            ]
+          },
+          {
+            "unitId": "u12",
+            "type": "march",
+            "path": [
+              [
+                6,
+                7
+              ]
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "march",
+            "path": [
+              [
+                8,
+                4
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "70333df6",
+        "70333df6",
+        "a5e007b3",
+        "28ba55ca",
+        "28ba55ca",
+        "28ba55ca",
+        "220f2a68",
+        "a4d9a9de"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "u03",
+            "type": "attack",
+            "at": [
+              5,
+              8
+            ]
+          },
+          {
+            "unitId": "u02",
+            "type": "attack",
+            "at": [
+              6,
+              3
+            ]
+          },
+          {
+            "unitId": "u04",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  4
+                ],
+                [
+                  5,
+                  5
+                ]
+              ]
+            }
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "s0"
+          },
+          {
+            "unitId": "u05",
+            "type": "march",
+            "path": [
+              [
+                3,
+                5
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u13",
+            "type": "attack",
+            "at": [
+              5,
+              2
+            ]
+          },
+          {
+            "unitId": "u14",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  6
+                ],
+                [
+                  5,
+                  5
+                ]
+              ]
+            }
+          },
+          {
+            "unitId": "u12",
+            "type": "attack",
+            "at": [
+              4,
+              7
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "rider",
+            "baseId": "s1"
+          },
+          {
+            "unitId": "u15",
+            "type": "march",
+            "path": [
+              [
+                7,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "b82426f1",
+        "b82426f1",
+        "f21b59e5",
+        "f21b59e5",
+        "72fa8a4d",
+        "72fa8a4d",
+        "72d2c00e",
+        "8526a27d",
+        "48e9fc9a"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "u04",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  5
+                ]
+              ]
+            }
+          },
+          {
+            "unitId": "u02",
+            "type": "attack",
+            "at": [
+              6,
+              3
+            ]
+          },
+          {
+            "unitId": "u03",
+            "type": "attack",
+            "at": [
+              6,
+              7
+            ]
+          },
+          {
+            "unitId": "u05",
+            "type": "attack",
+            "at": [
+              3,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-0-2",
+            "type": "march",
+            "path": [
+              [
+                3,
+                7
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u14",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  5
+                ]
+              ]
+            }
+          },
+          {
+            "unitId": "u12",
+            "type": "attack",
+            "at": [
+              4,
+              7
+            ]
+          },
+          {
+            "unitId": "u13",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-1-2",
+            "type": "march",
+            "path": [
+              [
+                7,
+                2
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "attack",
+            "at": [
+              7,
+              4
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "8a827c8f",
+        "8a827c8f",
+        "0b4a7a32",
+        "eef2e387",
+        "eef2e387",
+        "eef2e387",
+        "25ebdfa8",
+        "25ebdfa8",
+        "6903912b"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "u04",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  5
+                ]
+              ]
+            }
+          },
+          {
+            "unitId": "reinforce-0-2",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "unitId": "u02",
+            "type": "march",
+            "path": [
+              [
+                5,
+                2
+              ]
+            ]
+          },
+          {
+            "unitId": "u05",
+            "type": "attack",
+            "at": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "scan",
+            "at": [
+              5,
+              6
+            ],
+            "unitId": "u01"
+          }
+        ],
+        [
+          {
+            "unitId": "u14",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-1-2",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                2
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                2
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  2
+                ]
+              ]
+            }
+          },
+          {
+            "unitId": "u12",
+            "type": "march",
+            "path": [
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "attack",
+            "at": [
+              7,
+              4
+            ]
+          },
+          {
+            "unitId": "u11",
+            "type": "march",
+            "path": [
+              [
+                6,
+                4
+              ],
+              [
+                5,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "7d26a42d",
+        "eb8c8e28",
+        "40a1484d",
+        "d979f58b",
+        "d979f58b",
+        "916e32a3",
+        "916e32a3",
+        "e68ba352"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-2",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "u02",
+            "type": "attack",
+            "at": [
+              6,
+              2
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "s0"
+          },
+          {
+            "unitId": "u05",
+            "type": "attack",
+            "at": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "scan",
+            "at": [
+              5,
+              7
+            ],
+            "unitId": "u01"
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-2",
+            "type": "attack",
+            "at": [
+              5,
+              2
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "s1"
+          },
+          {
+            "unitId": "u12",
+            "type": "march",
+            "path": [
+              [
+                4,
+                8
+              ]
+            ]
+          },
+          {
+            "unitId": "u11",
+            "type": "march",
+            "path": [
+              [
+                6,
+                4
+              ],
+              [
+                7,
+                4
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "a7da88b8",
+        "a7da88b8",
+        "639a863f",
+        "b1d43536",
+        "b1d43536",
+        "d99c80d1",
+        "611b4190",
+        "b803e0bb"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "u02",
+            "type": "attack",
+            "at": [
+              6,
+              2
+            ]
+          },
+          {
+            "unitId": "reinforce-0-2",
+            "type": "attack",
+            "at": [
+              5,
+              7
+            ]
+          },
+          {
+            "unitId": "reinforce-0-5",
+            "type": "march",
+            "path": [
+              [
+                3,
+                8
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-2",
+            "type": "attack",
+            "at": [
+              5,
+              2
+            ]
+          },
+          {
+            "unitId": "u12",
+            "type": "attack",
+            "at": [
+              3,
+              7
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "repair",
+            "target": "u11"
+          },
+          {
+            "unitId": "reinforce-1-5",
+            "type": "march",
+            "path": [
+              [
+                7,
+                2
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "16e48e46",
+        "16e48e46",
+        "696f8c4c",
+        "696f8c4c",
+        "0bf9e8d4",
+        "0c170f28",
+        "e8a3e51a"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-5",
+            "type": "attack",
+            "at": [
+              4,
+              8
+            ]
+          },
+          {
+            "unitId": "reinforce-0-2",
+            "type": "march",
+            "path": [
+              [
+                4,
+                7
+              ]
+            ]
+          },
+          {
+            "type": "scan",
+            "at": [
+              4,
+              8
+            ],
+            "unitId": "u01"
+          }
+        ],
+        [
+          {
+            "unitId": "u12",
+            "type": "attack",
+            "at": [
+              3,
+              7
+            ]
+          },
+          {
+            "unitId": "reinforce-1-5",
+            "type": "march",
+            "path": [
+              [
+                6,
+                3
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "11b47ae7",
+        "9430a52f",
+        "1e0f012c",
+        "1e0f012c",
+        "106080a3",
+        "106080a3",
+        "72d86193"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-2",
+            "type": "march",
+            "path": [
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-5",
+            "type": "march",
+            "path": [
+              [
+                4,
+                8
+              ]
+            ]
+          },
+          {
+            "type": "scan",
+            "at": [
+              5,
+              3
+            ],
+            "unitId": "u01"
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-5",
+            "type": "march",
+            "path": [
+              [
+                5,
+                4
+              ]
+            ]
+          },
+          {
+            "type": "scan",
+            "at": [
+              4,
+              7
+            ],
+            "unitId": "u11"
+          }
+        ]
+      ],
+      "checks": [
+        "34cdaeec",
+        "9012be77",
+        "5e2708f0",
+        "5e2708f0",
+        "5e2708f0",
+        "5e2708f0",
+        "76e330a4"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-2",
+            "type": "attack",
+            "at": [
+              7,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-0-5",
+            "type": "march",
+            "path": [
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "unitId": "u05",
+            "type": "march",
+            "path": [
+              [
+                2,
+                6
+              ]
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "c0"
+          },
+          {
+            "unitId": "u01",
+            "type": "march",
+            "path": [
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                5
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-5",
+            "type": "attack",
+            "at": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "s1"
+          },
+          {
+            "unitId": "u15",
+            "type": "march",
+            "path": [
+              [
+                8,
+                5
+              ]
+            ]
+          },
+          {
+            "unitId": "u11",
+            "type": "march",
+            "path": [
+              [
+                6,
+                4
+              ],
+              [
+                5,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "de98c84d",
+        "de98c84d",
+        "66f74e12",
+        "66f74e12",
+        "66f74e12",
+        "66f74e12",
+        "e982f068",
+        "9b651c7b"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "u01",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  5
+                ]
+              ]
+            }
+          },
+          {
+            "unitId": "reinforce-0-2",
+            "type": "attack",
+            "at": [
+              6,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-0-9",
+            "type": "march",
+            "path": [
+              [
+                2,
+                5
+              ]
+            ]
+          },
+          {
+            "unitId": "u05",
+            "type": "march",
+            "path": [
+              [
+                3,
+                6
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u11",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  5
+                ]
+              ]
+            }
+          },
+          {
+            "unitId": "reinforce-1-5",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-1-9",
+            "type": "march",
+            "path": [
+              [
+                7,
+                2
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "0b378ce7",
+        "0b378ce7",
+        "1a27c36a",
+        "1a27c36a",
+        "1a27c36a",
+        "d64796ff",
+        "d64796ff",
+        "33055788"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "u01",
+            "type": "march",
+            "path": [
+              [
+                5,
+                5
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-9",
+            "type": "march",
+            "path": [
+              [
+                3,
+                5
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-5",
+            "type": "attack",
+            "at": [
+              3,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-1-9",
+            "type": "march",
+            "path": [
+              [
+                6,
+                3
+              ]
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "march",
+            "path": [
+              [
+                7,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "b46301f1",
+        "b46301f1",
+        "6dfd4a26",
+        "6dfd4a26",
+        "f2e87df4",
+        "f2e87df4",
+        "2b3d1bf4"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-9",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "s0"
+          },
+          {
+            "unitId": "u01",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-0-5",
+            "type": "march",
+            "path": [
+              [
+                5,
+                7
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-9",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-1-5",
+            "type": "attack",
+            "at": [
+              3,
+              5
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "attack",
+            "at": [
+              7,
+              4
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "117a6ee3",
+        "117a6ee3",
+        "d56d0976",
+        "d56d0976",
+        "d2069d38",
+        "835705c4",
+        "7237eb7b"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-5",
+            "type": "attack",
+            "at": [
+              7,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-9",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-0-12",
+            "type": "march",
+            "path": [
+              [
+                3,
+                8
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-5",
+            "type": "attack",
+            "at": [
+              3,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-1-9",
+            "type": "march",
+            "path": [
+              [
+                5,
+                3
+              ]
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "march",
+            "path": [
+              [
+                7,
+                4
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "27c906f2",
+        "27c906f2",
+        "2741bf9d",
+        "2741bf9d",
+        "f7562c84",
+        "f7562c84",
+        "475b9f51"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-5",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-12",
+            "type": "march",
+            "path": [
+              [
+                4,
+                8
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-9",
+            "type": "march",
+            "path": [
+              [
+                5,
+                2
+              ]
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "scout",
+            "baseId": "s1"
+          }
+        ]
+      ],
+      "checks": [
+        "5f5d1ee0",
+        "5f5d1ee0",
+        "dfac86c0",
+        "dfac86c0",
+        "dfac86c0",
+        "b639836a",
+        "3fd54182"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-12",
+            "type": "march",
+            "path": [
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-5",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-14",
+            "type": "march",
+            "path": [
+              [
+                7,
+                3
+              ],
+              [
+                6,
+                4
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-1-9",
+            "type": "march",
+            "path": [
+              [
+                4,
+                3
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "dc592f9e",
+        "dc592f9e",
+        "3aed1e77",
+        "54bb9ebd",
+        "54bb9ebd",
+        "18cbecc0",
+        "5ea9040d",
+        "5f494b9d"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "type": "deploy",
+            "class": "engineer",
+            "baseId": "n0"
+          },
+          {
+            "unitId": "reinforce-0-5",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-9",
+            "type": "march",
+            "path": [
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-1-14",
+            "type": "march",
+            "path": [
+              [
+                5,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "ba41ca82",
+        "ba41ca82",
+        "61e8ebd4",
+        "61e8ebd4",
+        "2e1e0183",
+        "400a5c66",
+        "6131a20e"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-5",
+            "type": "march",
+            "path": [
+              [
+                6,
+                7
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-16",
+            "type": "march",
+            "path": [
+              [
+                3,
+                2
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-9",
+            "type": "attack",
+            "at": [
+              1,
+              5
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "c1"
+          }
+        ]
+      ],
+      "checks": [
+        "a5199ac0",
+        "a5199ac0",
+        "d2f30b46",
+        "d2f30b46",
+        "bb2e2f27",
+        "56a0ea19",
+        "04afb0dc"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-5",
+            "type": "march",
+            "path": [
+              [
+                7,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-16",
+            "type": "march",
+            "path": [
+              [
+                3,
+                3
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-9",
+            "type": "attack",
+            "at": [
+              1,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-1-17",
+            "type": "march",
+            "path": [
+              [
+                8,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "b000896f",
+        "b000896f",
+        "892ce315",
+        "892ce315",
+        "a5ee7f1f",
+        "a5ee7f1f",
+        "10ffcad7"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-5",
+            "type": "attack",
+            "at": [
+              9,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-16",
+            "type": "attack",
+            "at": [
+              3,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-0-12",
+            "type": "march",
+            "path": [
+              [
+                6,
+                7
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-9",
+            "type": "attack",
+            "at": [
+              1,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-1-17",
+            "type": "attack",
+            "at": [
+              7,
+              6
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "march",
+            "path": [
+              [
+                7,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "a154461a",
+        "a154461a",
+        "ac8e4b3d",
+        "ac8e4b3d",
+        "76f4d39d",
+        "2c26411a",
+        "7df2066b"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-5",
+            "type": "attack",
+            "at": [
+              9,
+              5
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "c0"
+          },
+          {
+            "unitId": "reinforce-0-16",
+            "type": "attack",
+            "at": [
+              3,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-0-12",
+            "type": "march",
+            "path": [
+              [
+                7,
+                7
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-9",
+            "type": "attack",
+            "at": [
+              1,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-1-17",
+            "type": "attack",
+            "at": [
+              7,
+              6
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "ba26874f",
+        "ba26874f",
+        "68e6561a",
+        "68e6561a",
+        "93175b42",
+        "189dc7b1",
+        "2fc7081f"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-12",
+            "type": "attack",
+            "at": [
+              9,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-20",
+            "type": "march",
+            "path": [
+              [
+                2,
+                5
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-16",
+            "type": "march",
+            "path": [
+              [
+                3,
+                4
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "c1"
+          },
+          {
+            "unitId": "reinforce-1-17",
+            "type": "attack",
+            "at": [
+              7,
+              7
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "march",
+            "path": [
+              [
+                7,
+                6
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "961c4c40",
+        "961c4c40",
+        "df4b8f57",
+        "df4b8f57",
+        "6c6fa54a",
+        "72fdfd4a",
+        "345925f9"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-12",
+            "type": "attack",
+            "at": [
+              9,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-20",
+            "type": "march",
+            "path": [
+              [
+                3,
+                5
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-16",
+            "type": "march",
+            "path": [
+              [
+                4,
+                4
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-17",
+            "type": "attack",
+            "at": [
+              7,
+              7
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "0691ec3e",
+        "0691ec3e",
+        "d790109c",
+        "d790109c",
+        "5ccf1add",
+        "5ccf1add",
+        "e0af6a19"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-20",
+            "type": "march",
+            "path": [
+              [
+                3,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-16",
+            "type": "build",
+            "at": [
+              5,
+              4
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-17",
+            "type": "march",
+            "path": [
+              [
+                7,
+                5
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-1-21",
+            "type": "march",
+            "path": [
+              [
+                8,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "march",
+            "path": [
+              [
+                6,
+                6
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "c5e2f0f8",
+        "c5e2f0f8",
+        "8581a523",
+        "8581a523",
+        "8581a523",
+        "8a45205e",
+        "a420fd5e"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-16",
+            "type": "march",
+            "path": [
+              [
+                3,
+                5
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u15",
+            "type": "build",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-1-21",
+            "type": "march",
+            "path": [
+              [
+                7,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-1-17",
+            "type": "march",
+            "path": [
+              [
+                7,
+                4
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "d5978e49",
+        "d5978e49",
+        "b8dacda1",
+        "b8dacda1",
+        "b8dacda1",
+        "3da2b61d",
+        "9dbcdaff"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "scout",
+            "baseId": "s0"
+          },
+          {
+            "unitId": "reinforce-0-16",
+            "type": "march",
+            "path": [
+              [
+                4,
+                4
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u15",
+            "type": "repair",
+            "target": "reinforce-1-21"
+          },
+          {
+            "unitId": "reinforce-1-17",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-1-21",
+            "type": "march",
+            "path": [
+              [
+                7,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "a5a82024",
+        "a5a82024",
+        "ac3e40d7",
+        "ac3e40d7",
+        "5bf3407e",
+        "0b41b803",
+        "f23c72af"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-16",
+            "type": "repair",
+            "target": "post-23-reinforce-0-16"
+          },
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-0-25",
+            "type": "march",
+            "path": [
+              [
+                3,
+                8
+              ],
+              [
+                4,
+                8
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u15",
+            "type": "repair",
+            "target": "post-24-u15"
+          },
+          {
+            "unitId": "reinforce-1-17",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "04efd75c",
+        "04efd75c",
+        "3056fa83",
+        "de82543e",
+        "de82543e",
+        "e45721a7",
+        "e45721a7",
+        "69995063"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-25",
+            "type": "march",
+            "path": [
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-16",
+            "type": "build",
+            "at": [
+              5,
+              4
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u15",
+            "type": "build",
+            "at": [
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "ee849895",
+        "ee849895",
+        "45570f90",
+        "45570f90",
+        "45570f90",
+        "5c135224",
+        "58583f66"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "type": "scan",
+            "at": [
+              7,
+              5
+            ],
+            "unitId": "reinforce-0-25"
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-17",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "scout",
+            "baseId": "post-27-u15"
+          },
+          {
+            "unitId": "reinforce-1-21",
+            "type": "march",
+            "path": [
+              [
+                7,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "march",
+            "path": [
+              [
+                5,
+                7
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "288e7337",
+        "8bea9218",
+        "bf0e806f",
+        "bf0e806f",
+        "84364b5e",
+        "88dc98d2",
+        "87f75ad1"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "post-27-reinforce-0-16"
+          },
+          {
+            "unitId": "reinforce-0-25",
+            "type": "attack",
+            "at": [
+              5,
+              7
+            ]
+          },
+          {
+            "unitId": "reinforce-0-16",
+            "type": "march",
+            "path": [
+              [
+                5,
+                4
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-21",
+            "type": "attack",
+            "at": [
+              5,
+              8
+            ]
+          },
+          {
+            "unitId": "reinforce-1-28",
+            "type": "march",
+            "path": [
+              [
+                5,
+                5
+              ]
+            ]
+          },
+          {
+            "unitId": "u15",
+            "type": "repair",
+            "target": "post-27-u15"
+          },
+          {
+            "unitId": "reinforce-1-17",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "ab799b6e",
+        "ab799b6e",
+        "cd609576",
+        "cd609576",
+        "8bf24aa9",
+        "801c13bb",
+        "765afc06"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-29",
+            "type": "attack",
+            "at": [
+              7,
+              4
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u15",
+            "type": "build",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-1-17",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-1-28",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-1-21",
+            "type": "march",
+            "path": [
+              [
+                6,
+                6
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "041590a3",
+        "041590a3",
+        "eaedbc0c",
+        "eaedbc0c",
+        "9675761d",
+        "865c8649",
+        "ecd20e4e"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-29",
+            "type": "attack",
+            "at": [
+              7,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-17",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-1-21",
+            "type": "march",
+            "path": [
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "scout",
+            "baseId": "c1"
+          },
+          {
+            "unitId": "u15",
+            "type": "march",
+            "path": [
+              [
+                4,
+                8
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "df59c28e",
+        "df59c28e",
+        "727650e7",
+        "727650e7",
+        "5b96a70c",
+        "f607c1b3",
+        "76d95aaa"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "scout",
+            "baseId": "s0"
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-21",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-1-31",
+            "type": "march",
+            "path": [
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                4
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "fa9e3071",
+        "fa9e3071",
+        "72fa68c8",
+        "4ee2c229",
+        "4ee2c229",
+        "a7d60fd6",
+        "c5e0f558",
+        "5c2c1cc1"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-32",
+            "type": "march",
+            "path": [
+              [
+                3,
+                8
+              ],
+              [
+                4,
+                8
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-31",
+            "type": "march",
+            "path": [
+              [
+                7,
+                4
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "2b19b08a",
+        "2b19b08a",
+        "d63a524a",
+        "d63a524a",
+        "d63a524a",
+        "3d976cad",
+        "3d976cad",
+        "57e72c15"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-0-32",
+            "type": "attack",
+            "at": [
+              4,
+              8
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u15",
+            "type": "attack",
+            "at": [
+              3,
+              8
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "d18e73ba",
+        "d18e73ba",
+        "d18e73ba",
+        "82948dc8",
+        "c7dd1233",
+        "a427d160"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "type": "deploy",
+            "class": "engineer",
+            "baseId": "s0"
+          },
+          {
+            "unitId": "reinforce-0-32",
+            "type": "attack",
+            "at": [
+              4,
+              8
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "u15",
+            "type": "attack",
+            "at": [
+              3,
+              8
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "cead0c73",
+        "cead0c73",
+        "cead0c73",
+        "01f3c41d",
+        "09802695",
+        "ec68ef89"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-35",
+            "type": "march",
+            "path": [
+              [
+                3,
+                7
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "type": "deploy",
+            "class": "rider",
+            "baseId": "s1"
+          }
+        ]
+      ],
+      "checks": [
+        "393e9d26",
+        "393e9d26",
+        "29f887c0",
+        "29f887c0",
+        "29f887c0",
+        "8091e17d",
+        "a27b7321"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-35",
+            "type": "build",
+            "at": [
+              4,
+              7
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-36",
+            "type": "march",
+            "path": [
+              [
+                7,
+                3
+              ],
+              [
+                6,
+                3
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "a78005fa",
+        "a78005fa",
+        "66b1e914",
+        "2baba8f5",
+        "2baba8f5",
+        "2baba8f5",
+        "48902988",
+        "b72e8174"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-35",
+            "type": "march",
+            "path": [
+              [
+                4,
+                7
+              ]
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "scout",
+            "baseId": "s0"
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-36",
+            "type": "march",
+            "path": [
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "8bcc66df",
+        "8bcc66df",
+        "23ea08c0",
+        "905dd773",
+        "905dd773",
+        "905dd773",
+        "88c2c74b",
+        "4ca302cc"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-35",
+            "type": "build",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-0-38",
+            "type": "march",
+            "path": [
+              [
+                3,
+                7
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-36",
+            "type": "attack",
+            "at": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "s1"
+          },
+          {
+            "type": "scan",
+            "at": [
+              4,
+              7
+            ],
+            "unitId": "reinforce-1-31"
+          }
+        ]
+      ],
+      "checks": [
+        "92d5f4f1",
+        "a57215a2",
+        "7de4e000",
+        "dbcba92a",
+        "dbcba92a",
+        "475afabb",
+        "bdbab31f",
+        "654c7d3d"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-35",
+            "type": "march",
+            "path": [
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-38",
+            "type": "march",
+            "path": [
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-36",
+            "type": "attack",
+            "at": [
+              4,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-1-39",
+            "type": "march",
+            "path": [
+              [
+                7,
+                3
+              ]
+            ]
+          },
+          {
+            "type": "scan",
+            "at": [
+              5,
+              7
+            ],
+            "unitId": "reinforce-1-31"
+          }
+        ]
+      ],
+      "checks": [
+        "87c4aafd",
+        "87c4aafd",
+        "e801639e",
+        "e801639e",
+        "783db632",
+        "783db632",
+        "9fd027ce"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-38",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  5
+                ]
+              ]
+            }
+          },
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-35",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-39",
+            "type": "march",
+            "path": [
+              [
+                6,
+                3
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-1-31",
+            "type": "march",
+            "path": [
+              [
+                6,
+                5
+              ],
+              [
+                5,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "31c64523",
+        "31c64523",
+        "1bdde96a",
+        "661e92f1",
+        "661e92f1",
+        "276778dd",
+        "276778dd",
+        "1458b540"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-38",
+            "type": "march",
+            "path": [
+              [
+                5,
+                5
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-39",
+            "type": "attack",
+            "at": [
+              4,
+              5
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "scout",
+            "baseId": "s1"
+          }
+        ]
+      ],
+      "checks": [
+        "633b69c0",
+        "633b69c0",
+        "bb838539",
+        "bb838539",
+        "bb838539",
+        "1025bd7e",
+        "e31e63c9"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "post-37-reinforce-0-35"
+          },
+          {
+            "unitId": "reinforce-0-38",
+            "type": "march",
+            "path": [
+              [
+                6,
+                4
+              ],
+              [
+                7,
+                4
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-39",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-1-42",
+            "type": "march",
+            "path": [
+              [
+                7,
+                3
+              ],
+              [
+                6,
+                4
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "aba188f4",
+        "aba188f4",
+        "02fc9dd0",
+        "b0fdc499",
+        "b0fdc499",
+        "b0fdc499",
+        "08063a68",
+        "418c33ae"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-38",
+            "type": "attack",
+            "at": [
+              7,
+              3
+            ]
+          },
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-43",
+            "type": "march",
+            "path": [
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-35",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  5
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-39",
+            "type": "attack",
+            "at": [
+              7,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-1-42",
+            "type": "march",
+            "path": [
+              [
+                6,
+                4
+              ],
+              [
+                6,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "f2b99531",
+        "f2b99531",
+        "ccffa774",
+        "891527b9",
+        "891527b9",
+        "d9df95c8",
+        "730b7040",
+        "730b7040",
+        "ba4f6913"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-43",
+            "type": "attack",
+            "at": [
+              6,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "scout",
+            "baseId": "post-37-reinforce-0-35"
+          },
+          {
+            "unitId": "reinforce-0-35",
+            "type": "march",
+            "path": [
+              [
+                5,
+                6
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-39",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-1-42",
+            "type": "march",
+            "path": [
+              [
+                7,
+                4
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "d8be5af0",
+        "d8be5af0",
+        "83e153df",
+        "83e153df",
+        "8802b90e",
+        "30ffcdeb",
+        "9c43820d"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-45",
+            "type": "march",
+            "path": [
+              [
+                4,
+                8
+              ],
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-43",
+            "type": "march",
+            "path": [
+              [
+                6,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-35",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-39",
+            "type": "march",
+            "path": [
+              [
+                5,
+                4
+              ]
+            ]
+          },
+          {
+            "type": "scan",
+            "at": [
+              5,
+              7
+            ],
+            "unitId": "reinforce-1-42"
+          }
+        ]
+      ],
+      "checks": [
+        "8c0401d0",
+        "2444e059",
+        "bb6ecee8",
+        "a1b7f351",
+        "a1b7f351",
+        "a1b7f351",
+        "a1b7f351",
+        "f1f44267"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-43",
+            "type": "march",
+            "path": [
+              [
+                7,
+                6
+              ]
+            ]
+          },
+          {
+            "unitId": "reinforce-0-20",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-0-35",
+            "type": "march",
+            "path": [
+              [
+                5,
+                7
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "c1"
+          },
+          {
+            "unitId": "reinforce-1-39",
+            "type": "attack",
+            "at": [
+              3,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-1-42",
+            "type": "march",
+            "path": [
+              [
+                7,
+                5
+              ],
+              [
+                7,
+                6
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "0371aef3",
+        "0371aef3",
+        "663bd1e6",
+        "663bd1e6",
+        "663bd1e6",
+        "58c7a59e",
+        "46d8b63a",
+        "9acbb682"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-43",
+            "type": "attack",
+            "at": [
+              7,
+              5
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "post-39-reinforce-0-35"
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-47",
+            "type": "attack",
+            "at": [
+              7,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-1-42",
+            "type": "attack",
+            "at": [
+              7,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-1-39",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "c95ce579",
+        "c95ce579",
+        "c95ce579",
+        "1357f308",
+        "3630600a",
+        "ce30fa13"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-48",
+            "type": "attack",
+            "at": [
+              5,
+              4
+            ]
+          },
+          {
+            "unitId": "reinforce-0-35",
+            "type": "repair",
+            "target": "post-39-reinforce-0-35"
+          },
+          {
+            "unitId": "reinforce-0-43",
+            "type": "attack",
+            "at": [
+              9,
+              5
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-47",
+            "type": "attack",
+            "at": [
+              7,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-1-39",
+            "type": "conditional",
+            "if": {
+              "type": "enemyVisibleAt",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "then": {
+              "type": "attack",
+              "at": [
+                5,
+                5
+              ]
+            },
+            "else": {
+              "type": "march",
+              "path": [
+                [
+                  5,
+                  5
+                ]
+              ]
+            }
+          }
+        ]
+      ],
+      "checks": [
+        "fb5bedfb",
+        "fb5bedfb",
+        "fb5bedfb",
+        "77503578",
+        "3cde458c",
+        "d37feded",
+        "04b830b6"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-48",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-35",
+            "type": "repair",
+            "target": "post-39-reinforce-0-35"
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-39",
+            "type": "attack",
+            "at": [
+              5,
+              6
+            ]
+          },
+          {
+            "unitId": "reinforce-1-47",
+            "type": "march",
+            "path": [
+              [
+                8,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "fd0c8663",
+        "fd0c8663",
+        "987c8c62",
+        "987c8c62",
+        "02b7354c",
+        "2a5dec80",
+        "21728c91"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-35",
+            "type": "repair",
+            "target": "reinforce-0-48"
+          },
+          {
+            "unitId": "reinforce-0-48",
+            "type": "march",
+            "path": [
+              [
+                5,
+                5
+              ]
+            ]
+          },
+          {
+            "type": "scan",
+            "at": [
+              8,
+              5
+            ],
+            "unitId": "reinforce-0-45"
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-47",
+            "type": "march",
+            "path": [
+              [
+                7,
+                5
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "938c5f94",
+        "0bc7ddf4",
+        "7e04d08e",
+        "7e04d08e",
+        "7e04d08e",
+        "7e04d08e",
+        "a676b735"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-48",
+            "type": "attack",
+            "at": [
+              7,
+              5
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "post-39-reinforce-0-35"
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-47",
+            "type": "attack",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "scout",
+            "baseId": "s1"
+          }
+        ]
+      ],
+      "checks": [
+        "6b37e338",
+        "6b37e338",
+        "6b37e338",
+        "ef13ea2f",
+        "9518acb6",
+        "eaeb5a9e"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-52",
+            "type": "march",
+            "path": [
+              [
+                5,
+                5
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "unitId": "reinforce-1-52",
+            "type": "march",
+            "path": [
+              [
+                8,
+                3
+              ],
+              [
+                7,
+                4
+              ]
+            ]
+          }
+        ]
+      ],
+      "checks": [
+        "2614208f",
+        "2614208f",
+        "c49d93b3",
+        "82171b5b",
+        "82171b5b",
+        "82171b5b",
+        "82171b5b",
+        "33e00573"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-52",
+            "type": "attack",
+            "at": [
+              7,
+              4
+            ]
+          }
+        ],
+        []
+      ],
+      "checks": [
+        "bb8e1c38",
+        "bb8e1c38",
+        "bb8e1c38",
+        "43cbee58",
+        "43cbee58",
+        "24e3b540"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "post-39-reinforce-0-35"
+          }
+        ],
+        []
+      ],
+      "checks": [
+        "57329a55",
+        "57329a55",
+        "57329a55",
+        "57329a55",
+        "b1c208b3",
+        "3743de27"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-55",
+            "type": "march",
+            "path": [
+              [
+                6,
+                6
+              ]
+            ]
+          }
+        ],
+        []
+      ],
+      "checks": [
+        "b0f63d7e",
+        "b0f63d7e",
+        "2fe9a9a5",
+        "2fe9a9a5",
+        "2fe9a9a5",
+        "2fe9a9a5",
+        "c151a215"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-55",
+            "type": "march",
+            "path": [
+              [
+                7,
+                6
+              ]
+            ]
+          },
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "post-39-reinforce-0-35"
+          }
+        ],
+        []
+      ],
+      "checks": [
+        "e55be272",
+        "e55be272",
+        "0272cfbb",
+        "0272cfbb",
+        "0272cfbb",
+        "c5fadd77",
+        "2c6fe435"
+      ]
+    },
+    {
+      "plans": [
+        [
+          {
+            "unitId": "reinforce-0-55",
+            "type": "attack",
+            "at": [
+              9,
+              5
+            ]
+          },
+          {
+            "unitId": "reinforce-0-57",
+            "type": "march",
+            "path": [
+              [
+                6,
+                6
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "type": "deploy",
+            "class": "guard",
+            "baseId": "s1"
+          }
+        ]
+      ],
+      "checks": [
+        "4236c53e",
+        "4236c53e",
+        "0bb06505",
+        "0bb06505",
+        "32a2aba7"
+      ]
+    }
+  ],
+  "result": {
+    "winner": 0,
+    "reason": "core"
+  }
+}
